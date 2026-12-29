@@ -1,6 +1,48 @@
 {
   "cases": [
     {
+      "id": "required-ci-path-filters",
+      "question": "Should a required PR workflow use workflow-level path filters to skip unrelated changes?",
+      "expected_answer": "No. A skipped workflow leaves its required checks pending and blocks merging. Run the required workflow on every PR targeting the protected branch. If scoping is needed, conditionally run validation jobs behind an always-triggered required gate that fails on failed or cancelled validation and accepts skips only when intentionally not applicable. Use workflow-level path filters only for non-required workflows, and configure branch protection or an active ruleset to enforce required checks.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/ci-as-enforcement-gate.md",
+          "text": "skipped workflows leave required checks pending and block unrelated PRs"
+        },
+        {
+          "source": "wiki/steering/ci-as-enforcement-gate.md",
+          "text": "keep an always-triggered required gate"
+        },
+        {
+          "source": "wiki/steering/ci-as-enforcement-gate.md",
+          "text": "The gate must fail on failed or cancelled validation"
+        },
+        {
+          "source": "wiki/steering/ci-as-enforcement-gate.md",
+          "text": "Configure branch protection or an active ruleset"
+        }
+      ]
+    },
+    {
+      "id": "change-record",
+      "question": "Must an agent create or update a separate changelog for repository changes?",
+      "expected_answer": "Use git commits and GitHub PRs as the change record. A separate changelog is required only when local repository policy requires one. Keep related wiki guidance and the PR description aligned, including the required security-impacting rationale in the PR description.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/agent-bootstrap-rules.md",
+          "text": "Use git commits and GitHub PRs as the change record"
+        },
+        {
+          "source": "wiki/steering/agent-bootstrap-rules.md",
+          "text": "do not require a separate changelog unless local repository policy requires one"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "update the relevant OKF wiki pages and keep the PR description aligned"
+        }
+      ]
+    },
+    {
       "id": "adr-decision-lifecycle",
       "question": "How should an agent record a consequential workflow decision, and does permission to draft it make it accepted?",
       "expected_answer": "Use the numbered ADR template with OKF frontmatter, keeping the record in .agent-system/local/wiki/decisions. Present the decision for approval in a PR: an open PR is under review, and merging it accepts the decision. Preserve accepted rationale and link a new ADR in both directions for a materially different decision. Link the record from the decisions index; no mandatory status or PR metadata is needed.",

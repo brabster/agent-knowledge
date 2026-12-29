@@ -2,6 +2,7 @@ name: Knowledge base checks
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:

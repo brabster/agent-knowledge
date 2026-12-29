@@ -3,7 +3,7 @@ type: Playbook
 title: Architecture decision records
 description: Record consequential choices as discoverable wiki concepts with review through pull requests.
 tags: [decisions, adr, workflow]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T15:32:35Z }
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T21:43:18Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
@@ -32,6 +32,6 @@ ADRs belong to the repository making the decision, in its own
 5. Link the record from that repository's decisions index. PRs may reference
    relevant ADRs; ADRs need no mandatory PR, status, or decision-date fields.
 
-Update directly related wiki guidance and the changelog. For agent-system
+Update directly related wiki guidance and the PR description. For agent-system
 changes, follow the evaluation guidance in the
 [session workflow](../steering/session-workflow.md).
