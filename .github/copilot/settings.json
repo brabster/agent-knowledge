@@ -1,0 +1,49 @@
+{
+  "disableAllHooks": true,
+  "disabledMcpServers": [
+    "github-mcp-server",
+    "githubiq"
+  ],
+  "extensions": {
+    "enabled": false
+  },
+  "permissions": {
+    "disableBypassPermissionsMode": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowBypass": false,
+    "addCurrentWorkingDirectory": true,
+    "allowDevToolAccess": false,
+    "sandboxMcpServers": true,
+    "sandboxLspServers": true,
+    "sandboxExtensions": true,
+    "computerUseBypass": false,
+    "auth": {
+      "git": false,
+      "gh": false
+    },
+    "userPolicy": {
+      "filesystem": {
+        "readwritePaths": [],
+        "readonlyPaths": [],
+        "deniedPaths": [
+          "~/.ssh",
+          "~/.gnupg",
+          "~/.aws",
+          "~/.azure",
+          "~/.kube",
+          "**/.env",
+          "**/.env.*",
+          "**/*.pem",
+          "**/*.key"
+        ]
+      },
+      "network": {
+        "allowOutbound": false,
+        "allowLocalNetwork": false,
+        "blockedHosts": ["*"]
+      }
+    }
+  }
+}
