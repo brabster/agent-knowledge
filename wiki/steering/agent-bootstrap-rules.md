@@ -3,7 +3,7 @@ type: Playbook
 title: Agent bootstrap rules
 description: Minimal always-read rules for agent behavior in this repository.
 tags: [steering, bootstrap, rules]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T21:43:18Z }
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:37:07Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
@@ -24,7 +24,7 @@ stale_after: 2027-06-29T00:00:00Z
 - Prefer authoritative sources for system changes and least privilege; do not introduce secrets or unsafe download/install patterns.
 - Use git commits and GitHub PRs as the change record; do not require a separate changelog unless local repository policy requires one. For security-impacting changes, include a concise threat model, rationale, explicit net-risk assessment, and relevant UK Cyber Essentials impacts in the PR description.
 - Treat the wiki as a token-efficiency tool as well as a knowledge base: when durable preferences such as helper-script quality expectations are discovered, record them here once instead of re-explaining them in later sessions.
-- Treat Copilot memory as sparse hints only: durable user preferences and a few expensive-to-rediscover facts. Do not rely on memory as the main repository rules engine when the wiki already captures the guidance.
+- Follow explicit local memory policy. Consider KB-only persistence for review-controlled workflows; consult [memory governance](./memory-governance.md). If memory is enabled locally, treat it as sparse hints, not the main repository rules engine.
 
 Related concepts:
 - [Session workflow](./session-workflow.md)

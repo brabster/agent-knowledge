@@ -1,4 +1,5 @@
 {
+  "memory": false,
   "disableAllHooks": true,
   "disabledMcpServers": [
     "github-mcp-server",

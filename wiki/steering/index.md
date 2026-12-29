@@ -2,6 +2,7 @@
 
 * [Agent bootstrap rules](./agent-bootstrap-rules.md) - Minimal always-read rules for agent behavior.
 * [Session workflow](./session-workflow.md) - Default workflow from review to evidence-driven iteration.
+* [Memory governance](./memory-governance.md) - KB-only persistence rationale and explicit consumer adoption.
 * [Simplicity by default](./simplicity-default.md) - Prefer the simplest viable path.
 * [Helper script quality bar](./helper-script-quality-bar.md) - Stdlib-first, tested, independently reviewed helper scripts.
 * [Evidence-first diagnostics](./evidence-first-diagnostics.md) - Gather diagnostics before remediation.

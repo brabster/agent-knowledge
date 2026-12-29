@@ -1,6 +1,33 @@
 {
   "cases": [
     {
+      "id": "consumer-memory-governance",
+      "question": "Why should a consumer consider KB-only persistence, and does updating the shared KB disable Copilot memory?",
+      "expected_answer": "Consider KB-only persistence for review-controlled workflows because Copilot memory is a separate knowledge channel outside Git that is not automatically synchronized with the wiki, so guidance can drift beyond the reviewed pinned KB revision. Follow explicit local policy: review the tradeoffs, record the consumer's own choice, and if adopting it set memory to false in the consumer's own .github/copilot/settings.json. Updating the submodule does not apply settings. Start a new session and verify memory is off; this does not delete existing memories. Obtain approval for session-close KB capture rather than substituting automatic memory writes.",
+      "expected_evidence": [
+        {
+          "source": "wiki/README.md",
+          "text": "for review-controlled workflows, consider KB-only persistence"
+        },
+        {
+          "source": "wiki/steering/memory-governance.md",
+          "text": "Git and not automatically synchronized with the wiki"
+        },
+        {
+          "source": "wiki/steering/memory-governance.md",
+          "text": "Updating the shared submodule does not apply settings to the consumer."
+        },
+        {
+          "source": "wiki/steering/memory-governance.md",
+          "text": "set `\"memory\": false` in the consumer's own"
+        },
+        {
+          "source": "wiki/steering/memory-governance.md",
+          "text": "obtain approval before writing new"
+        }
+      ]
+    },
+    {
       "id": "required-ci-path-filters",
       "question": "Should a required PR workflow use workflow-level path filters to skip unrelated changes?",
       "expected_answer": "No. A skipped workflow leaves its required checks pending and blocks merging. Run the required workflow on every PR targeting the protected branch. If scoping is needed, conditionally run validation jobs behind an always-triggered required gate that fails on failed or cancelled validation and accepts skips only when intentionally not applicable. Use workflow-level path filters only for non-required workflows, and configure branch protection or an active ruleset to enforce required checks.",
@@ -68,11 +95,15 @@
     {
       "id": "agent-bootstrap",
       "question": "Which knowledge-base pages should an agent read at session start?",
-      "expected_answer": "Read wiki/index.md, wiki/README.md, wiki/steering/agent-bootstrap-rules.md, and wiki/steering/session-workflow.md at session start. Consult other pages only when needed.",
+      "expected_answer": "Read wiki/index.md, wiki/README.md, wiki/steering/agent-bootstrap-rules.md, and wiki/steering/session-workflow.md at session start, then .agent-system/local/wiki/index.md. Repository-local knowledge and policy take precedence over shared guidance. Consult other pages only when needed.",
       "expected_evidence": [
         {
           "source": "AGENTS.md",
           "text": "At session start, read `wiki/index.md`, `wiki/README.md`, `wiki/steering/agent-bootstrap-rules.md`, and `wiki/steering/session-workflow.md`"
+        },
+        {
+          "source": "AGENTS.md",
+          "text": "Then read `.agent-system/local/wiki/index.md`; repository-local knowledge and policy take precedence over shared guidance"
         },
         {
           "source": "wiki/README.md",
