@@ -3,7 +3,7 @@ type: Playbook
 title: Agent bootstrap rules
 description: Minimal always-read rules for agent behavior in this repository.
 tags: [steering, bootstrap, rules]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:37:07Z }
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:51:10Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
@@ -15,9 +15,10 @@ stale_after: 2027-06-29T00:00:00Z
 - When upgrading a dependency or action, compare the latest stable release with the current version and choose the latest compatible option; verify compatibility and behavior changes from authoritative sources, and explain any decision not to use the latest.
 - For repository-owned Python helper scripts, default to lean stdlib-only implementations unless repository evidence shows an added dependency is necessary.
 - Use CI as the merge-time enforcement gate and local checks as fast feedback.
-- Escalate to Gemini or another web-enabled external agent only when public-domain or vendor research is needed and local repository evidence is insufficient.
+- Use local documentation and evidence first; do not retrieve external material without explicit user permission. For wider research, follow [controlled research](./controlled-research.md) using user-run Gemini prompts and supplied results.
 - For ambiguous, risky, or architectural tasks: diagnose first, offer options, then provide a plan before implementation.
 - For straightforward, narrow tasks: diagnose briefly, provide a concise plan, and move to implementation without unnecessary option expansion.
+- Justify recommendations without implying unexplored alternatives do not exist. For uncertain work, state a tentative recommendation and assumptions, then ask one focused question; defer deeper [correction-driven improvement](./correction-driven-improvement.md) to the post-work review.
 - During implementation, iterate on evidence until the merge request is accepted.
 - Keep the merge request description aligned with the current agreed approach: avoid premature low-level specifics, and update the description after any material change in direction so review automation and reviewers see the same story as the code.
 - If wiki guidance conflicts with newer ADRs or explicit user direction, follow the user direction first and then update the wiki.
