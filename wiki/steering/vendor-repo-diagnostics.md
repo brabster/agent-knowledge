@@ -3,7 +3,7 @@ type: Playbook
 title: Vendor repo diagnostics
 description: Validate third-party package repository configuration from CI logs and vendor-published package metadata, not from repository addition alone.
 tags: [steering, diagnostics, package-management]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T21:43:18Z }
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:39:19Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
@@ -14,7 +14,7 @@ stale_after: 2027-06-29T00:00:00Z
 - Treat "repository reachable" and "key URL reachable" as necessary but not sufficient evidence; they do not prove the fetched content is valid package metadata or valid OpenPGP key material.
 - Compare the configured repository URI, suite, and package name against the vendor's published package index or generated config output.
 - Prefer CI-tested repository paths over inferred distro mappings when the vendor publishes a surprising alias or compatibility path.
-- If local network access is blocked or flaky, offer to generate a Gemini prompt so web-enabled research can verify vendor documentation and published metadata cheaply before implementation.
+- When local evidence is insufficient, offer a Gemini prompt for the user to run under [controlled research](./controlled-research.md). External retrieval requires explicit permission; label vendor claims that cannot be verified from supplied material.
 - Document any non-obvious repository path or suite choice in the wiki and PR description so future maintainers do not rediscover it.
 
 Checklist:

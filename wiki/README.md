@@ -3,7 +3,7 @@ type: Reference
 title: Shared Wiki Overview
 description: Scope, purpose, and update policy for the shared knowledge base.
 tags: [okf, wiki, steering]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T21:43:18Z }
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:37:07Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
@@ -27,8 +27,10 @@ policy take precedence over this wiki.
 ## Memory versus wiki
 
 - the wiki is the primary knowledge system
-- Copilot memory should be sparse and complementary: durable user preferences
-  and a few expensive-to-rediscover facts
+- for review-controlled workflows, consider KB-only persistence; consult
+  [memory governance](./steering/memory-governance.md) for rationale and adoption
+- follow explicit local memory policy; consumer settings must be adopted
+  separately and are not applied by updating this submodule
 
 ## Authoring rules (OKF v0.2 aligned)
 

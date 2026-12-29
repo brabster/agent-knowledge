@@ -3,16 +3,16 @@ type: Playbook
 title: Cost-tiered agent selection
 description: Use lower-cost agents for broad discovery and reserve higher-context work for remediation and integration.
 tags: [steering, agents, cost]
-generated: { by: github-copilot/coding-agent, at: 2026-09-26T20:54:32Z }
-stale_after: 2027-03-26T00:00:00Z
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:39:19Z }
+stale_after: 2027-06-29T00:00:00Z
 ---
 
 # Cost-tiered agent selection
 
 - Use cheaper models/agents for low-risk scanning and inventory tasks.
-- When vendor docs, package metadata, or broader web search are likely to outperform the local sandbox, proactively offer to generate a Gemini prompt for discovery work.
-- Gemini prompt generation is a cheap escalation path for web-enabled research because it does not consume Copilot credits; use it for discovery, then bring verified findings back into repository changes.
-- Follow a staged workflow: cheap local search first, cheap external research prompt second when beneficial, and higher-context Copilot work last for integration and remediation.
+- When local evidence is insufficient for vendor or public research, offer a bounded Gemini prompt for the user to run, following [controlled research](./controlled-research.md).
+- Use supplied research for discovery, distinguish unverified claims from evidence, and capture reviewed, non-sensitive prompt/response rounds in the wiki. Do not assume generating a prompt or processing results is free.
+- Follow a staged workflow: local search first, user-controlled external research when beneficial, and higher-context work last for integration and remediation.
 - Escalate to higher-context work when integrating changes or resolving nuanced issues.
 - Keep context-heavy runs focused on decisions that benefit from richer history.
 
