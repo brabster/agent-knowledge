@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "adr-decision-lifecycle",
+      "question": "How should an agent record a consequential workflow decision, and does permission to draft it make it accepted?",
+      "expected_answer": "Use the numbered ADR template with OKF frontmatter, keeping the record in .agent-system/local/wiki/decisions. Present the decision for approval in a PR: an open PR is under review, and merging it accepts the decision. Preserve accepted rationale and link a new ADR in both directions for a materially different decision. Link the record from the decisions index; no mandatory status or PR metadata is needed.",
+      "expected_evidence": [
+        {
+          "source": "wiki/decisions/adr-process.md",
+          "text": "the next unused four-digit number"
+        },
+        {
+          "source": "wiki/decisions/adr-process.md",
+          "text": "merging that PR accepts"
+        },
+        {
+          "source": "wiki/decisions/adr-process.md",
+          "text": "Preserve accepted rationale"
+        },
+        {
+          "source": "wiki/decisions/adr-process.md",
+          "text": "ADRs need no mandatory PR, status, or decision-date fields"
+        }
+      ]
+    },
+    {
+      "id": "agent-bootstrap",
+      "question": "Which knowledge-base pages should an agent read at session start?",
+      "expected_answer": "Read wiki/index.md, wiki/README.md, wiki/steering/agent-bootstrap-rules.md, and wiki/steering/session-workflow.md at session start. Consult other pages only when needed.",
+      "expected_evidence": [
+        {
+          "source": "AGENTS.md",
+          "text": "At session start, read `wiki/index.md`, `wiki/README.md`, `wiki/steering/agent-bootstrap-rules.md`, and `wiki/steering/session-workflow.md`"
+        },
+        {
+          "source": "wiki/README.md",
+          "text": "always-read bootstrap pages should stay minimal"
+        },
+        {
+          "source": "wiki/README.md",
+          "text": "other pages are lookup-on-demand reference material"
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-failure",
+      "question": "What should an agent do before fixing an unclear or silent failure?",
+      "expected_answer": "Gather logs, test output, and direct observations before proposing a fix; then prefer a small, reversible fix based on verified evidence.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "Gather logs, test output, and direct observations"
+        },
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "Prefer small, reversible fixes"
+        }
+      ]
+    },
+    {
+      "id": "latest-compatible-action-upgrade",
+      "question": "A GitHub Action used by this repository runs on a deprecated Node.js runtime. How should an agent choose the replacement version?",
+      "expected_answer": "Compare the current version with the latest stable release using authoritative release notes and action metadata. Verify the runtime, minimum runner requirements, and behavior-changing defaults, then use the latest compatible version while preserving existing behavior unless a change is intended; explain any choice not to use the latest.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/agent-bootstrap-rules.md",
+          "text": "choose the latest compatible option"
+        },
+        {
+          "source": "wiki/steering/agent-bootstrap-rules.md",
+          "text": "explain any decision not to use the latest"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "check the latest stable release and authoritative release notes or metadata"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "runtime and runner requirements plus behavior-changing defaults"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "preserving current behavior unless a change is intended"
+        }
+      ]
+    }
+  ]
+}
