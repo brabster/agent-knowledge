@@ -3,15 +3,15 @@ type: Reference
 title: Shared Wiki Overview
 description: Scope, purpose, and update policy for the shared knowledge base.
 tags: [okf, wiki, steering]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T20:45:00Z }
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T21:43:18Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
 # Shared Wiki Overview
 
 General knowledge and preferences that apply across @brabster's repositories.
-In these pages, "the repository" and paths such as `CHANGELOG.md` or
-`evals/kb.json` mean the repository being worked on. Its local knowledge and
+In these pages, "the repository" and paths such as `evals/kb.json`
+mean the repository being worked on. Its local knowledge and
 policy take precedence over this wiki.
 
 ## Bootstrap model
@@ -47,4 +47,4 @@ Format reference: [Open Knowledge Format](https://github.com/GoogleCloudPlatform
 - keep entries short, practical, and action-oriented
 - keep merge request descriptions aligned with the agreed approach
 - record consequential choices using the [ADR process](./decisions/adr-process.md); decisions under review are not accepted policy
-- use git history and the repository's changelog as the change record
+- use git commits and GitHub PRs as the change record; a separate changelog is needed only when local repository policy requires one

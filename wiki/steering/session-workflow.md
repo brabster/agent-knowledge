@@ -3,8 +3,8 @@ type: Playbook
 title: Session workflow
 description: Default end-to-end workflow for issue handling, research, planning, implementation, and evidence-driven iteration.
 tags: [steering, workflow, research]
-generated: { by: github-copilot/coding-agent, at: 2026-10-04T12:21:54Z }
-stale_after: 2027-04-04T00:00:00Z
+generated: { by: github-copilot/coding-agent, at: 2026-12-29T21:43:18Z }
+stale_after: 2027-06-29T00:00:00Z
 ---
 
 # Session workflow
@@ -23,7 +23,7 @@ stale_after: 2027-04-04T00:00:00Z
 11. **Keep helper-script tests focused and current**: add or update focused unit tests for repository-owned Python scripts by default, run them locally before finishing, and keep the tests aligned with the script's observable behavior.
 12. **Run normal security validation before closing**: do not stop at functional checks for helper scripts or other code changes; complete the usual review and security-validation path as well.
 13. **Iterate until accepted**: respond to review, new evidence, or external research by refining the implementation, re-aligning the MR description if needed, and repeating validation.
-14. **Capture reusable lessons before closing**: when a session discovers durable steering, workflow, linting, or decision guidance, update the relevant OKF wiki pages and keep any contributor-facing summary aligned in `CHANGELOG.md`.
+14. **Capture reusable lessons before closing**: when a session discovers durable steering, workflow, linting, or decision guidance, update the relevant OKF wiki pages and keep the PR description aligned. Git commits and GitHub PRs provide the change record.
 15. **Maintain evaluation cases where useful**: when changing the knowledge base, `AGENTS.md`, prompts, or agent capabilities, consider whether `evals/kb.json` needs updates for meaningful behavior changes. Evidence-integrity tests do not evaluate agent behavior; never report evaluations as passed if they were not run.
 
 Related concepts:
