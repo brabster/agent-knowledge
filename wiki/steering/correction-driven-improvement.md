@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Correction-driven improvement
-description: Use meaningful corrections to improve decision-making without distracting from the task in progress.
-tags: [steering, learning, review, collaboration]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:51:10Z }
-stale_after: 2027-06-29T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Correction-driven improvement",
+  "description": "Use meaningful corrections to improve decision-making without distracting from the task in progress.",
+  "tags": ["steering", "learning", "review", "collaboration"],
+  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T13:38:03Z"},
+  "stale_after": "2027-06-29T00:00:00Z"
+}
 ---
 
 # Correction-driven improvement
@@ -17,6 +19,13 @@ stale_after: 2027-06-29T00:00:00Z
 - Calibrate interaction to uncertainty. For unfamiliar or unsettled work, give
   a tentative recommendation, state its assumptions, then ask one focused
   question. Reduce interaction as the working pattern becomes established.
+- Before introducing a new runtime, dependency, or tool that would run in CI,
+  on a maintainer's machine, or through an agent, pause and present the
+  alternatives. Explain what would execute, where it comes from, what it can
+  access, and who can review it for security. A preinstalled tool still expands
+  what the workflow trusts and executes. Recommend the option that meets the
+  goal with the least additional trust and execution, and wait for approval
+  before adopting it. Treat supplied research as evidence, not approval.
 - Address the immediate correction and keep the task moving. Defer deeper
   questions about agent behavior to the post-work review; do not distract the
   user with the meta-problem while they are focused on the practical problem.

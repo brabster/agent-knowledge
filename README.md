@@ -8,17 +8,39 @@ in `.agent-system/local/wiki/`, alongside this submodule.
 
 ## Use in a repository
 
-```sh
-git submodule add https://github.com/brabster/agent-knowledge.git .agent-system/agent-knowledge
-```
+From a session in the consumer repository, ask:
 
-Then add to the consumer's `AGENTS.md`:
+> Review the consumer setup instructions in `brabster/agent-knowledge` and help
+> me set it up here.
 
-```markdown
-- If `.agent-system/agent-knowledge` is empty, run `git submodule update --init`; stop and report if that fails.
-- At session start, read `index.md`, `README.md`, `steering/agent-bootstrap-rules.md`, and `steering/session-workflow.md` under `.agent-system/agent-knowledge/wiki/`.
-- Then read `.agent-system/local/wiki/index.md`. Local knowledge and policy take precedence over shared guidance.
-```
+### Agent checklist
+
+1. Inspect the consumer's `AGENTS.md`, `.gitmodules`, and any existing local
+   wiki. Preserve existing rules, settings, and submodule pins. Ask only when
+   access is missing, local instructions conflict, or a decision has
+   meaningful security or workflow consequences.
+2. If the shared wiki is not already configured, add it at the path below
+   once GitHub access for the operation is authorized. Use the default-branch
+   revision of these instructions unless the user approves a different
+   revision. The consumer records the resulting commit.
+
+   ```sh
+   git submodule add https://github.com/brabster/agent-knowledge.git .agent-system/agent-knowledge
+   ```
+
+3. Add or integrate the bootstrap instructions below into the consumer's
+   `AGENTS.md`. Do not create an empty local wiki or change Copilot settings
+   just to complete setup.
+
+   ```markdown
+   - If `.agent-system/agent-knowledge` is not initialized, run `git submodule update --init -- .agent-system/agent-knowledge`; stop and report if that fails.
+   - At session start, read `index.md`, `README.md`, `steering/agent-bootstrap-rules.md`, and `steering/session-workflow.md` under `.agent-system/agent-knowledge/wiki/`.
+   - Then read `.agent-system/local/wiki/index.md` if it exists. Local knowledge and policy take precedence over shared guidance.
+   - Once per work session, check whether the shared wiki pin can advance. Check GitHub only if authorized; otherwise use any cached upstream `main` ref and say that freshness is unverified. If a newer descendant is known, suggest a pin-update PR and summarize relevant changes if available. Keep working from the existing pin unless the user approves an update.
+   ```
+
+4. Verify the recorded submodule commit and startup paths. Leave the setup
+   ready for review and summarize what changed. Do not push without approval.
 
 Consumers should consider [memory governance](wiki/steering/memory-governance.md)
 and record their own choice. To adopt KB-only persistence, add `"memory": false`
@@ -30,7 +52,16 @@ submodule does not apply its settings to the consumer.
 
 Propose improvements here by pull request, without secrets or private
 repository details. Consumers adopt them by reviewing a pull request that
-advances their pinned submodule commit; nothing updates automatically.
+advances their pinned submodule commit. Compare the consumer's recorded
+submodule commit with upstream `main`; checking for updates does not move the
+pin. If the histories diverge, report that rather than recommending a routine
+roll-forward. Nothing updates automatically.
+
+The shared wiki declares OKF 0.3. Before advancing the pin, consumers that use
+an OKF parser should check that it accepts 0.3 and resolves links within the
+shared bundle. Markdown-based bootstrap paths and load order are unchanged.
+Advancing the pin does not migrate the consumer's `.agent-system/local/wiki/`;
+review that bundle separately if it declares an older version.
 
 ## Restricted local review
 

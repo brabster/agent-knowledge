@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Agent bootstrap rules
-description: Minimal always-read rules for agent behavior in this repository.
-tags: [steering, bootstrap, rules]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:51:10Z }
-stale_after: 2027-06-29T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Agent bootstrap rules",
+  "description": "Minimal always-read rules for agent behavior in this repository.",
+  "tags": ["steering", "bootstrap", "rules"],
+  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-12-29T22:51:10Z"},
+  "stale_after": "2027-06-29T00:00:00Z"
+}
 ---
 
 # Agent bootstrap rules

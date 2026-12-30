@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Helper script quality bar
-description: Default quality bar for repository-owned helper scripts so future sessions meet expectations quickly and with less rework.
-tags: [steering, python, scripts, quality]
-generated: { by: github-copilot/coding-agent, at: 2026-10-03T18:25:40Z }
-stale_after: 2027-04-03T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Helper script quality bar",
+  "description": "Default quality bar for repository-owned helper scripts so future sessions meet expectations quickly and with less rework.",
+  "tags": ["steering", "python", "scripts", "quality"],
+  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-10-03T18:25:40Z"},
+  "stale_after": "2027-04-03T00:00:00Z"
+}
 ---
 
 # Helper script quality bar
