@@ -3,7 +3,7 @@ type: Playbook
 title: Vendor repo diagnostics
 description: Validate third-party package repository configuration from CI logs and vendor-published package metadata, not from repository addition alone.
 tags: [steering, diagnostics, package-management]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:39:19Z }
+generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T22:39:19Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 

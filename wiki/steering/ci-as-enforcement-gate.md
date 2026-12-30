@@ -3,7 +3,7 @@ type: Playbook
 title: CI as enforcement gate
 description: Use required CI checks as the merge-time control while local hooks provide fast local feedback.
 tags: [steering, ci, controls]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:39:19Z }
+generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T22:39:19Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 

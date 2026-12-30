@@ -3,14 +3,15 @@ type: Reference
 title: Architecture decision record template
 description: Minimal template for a decision concept in this wiki.
 tags: [decisions, adr, template]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T15:32:35Z }
+generated: { by: github-copilot-cli/1.0.129, at: "2026-12-30T12:10:26Z" }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
 # Architecture decision record template
 
-Copy and complete the following, including the frontmatter required by the
-[wiki authoring rules](../README.md#authoring-rules-okf-v02-aligned).
+Copy and complete the following using the
+[wiki authoring rules](../README.md#authoring-rules). Replace the example author
+and timestamps; omit `stale_after` if no review date is known.
 
 ```markdown
 ---
@@ -18,8 +19,8 @@ type: Decision
 title: Decision title
 description: One-sentence summary of the decision.
 tags: [decisions, adr, relevant-topic]
-generated: { by: author-or-agent, at: YYYY-MM-DDTHH:MM:SSZ }
-stale_after: YYYY-MM-DDTHH:MM:SSZ
+generated: { by: "human:author-id", at: "YYYY-MM-DDTHH:MM:SSZ" }
+stale_after: "YYYY-MM-DDTHH:MM:SSZ"
 ---
 
 # ADR NNNN: Decision title

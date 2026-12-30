@@ -32,6 +32,12 @@ Propose improvements here by pull request, without secrets or private
 repository details. Consumers adopt them by reviewing a pull request that
 advances their pinned submodule commit; nothing updates automatically.
 
+The shared wiki declares OKF 0.3. Before advancing the pin, consumers that use
+an OKF parser should check that it accepts 0.3 and resolves links within the
+shared bundle. Markdown-based bootstrap paths and load order are unchanged.
+Advancing the pin does not migrate the consumer's `.agent-system/local/wiki/`;
+review that bundle separately if it declares an older version.
+
 ## Restricted local review
 
 [Copilot CLI settings](.github/copilot/settings.json) are committed for this

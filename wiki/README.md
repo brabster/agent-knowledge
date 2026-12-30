@@ -3,7 +3,7 @@ type: Reference
 title: Shared Wiki Overview
 description: Scope, purpose, and update policy for the shared knowledge base.
 tags: [okf, wiki, steering]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:37:07Z }
+generated: { by: github-copilot-cli/1.0.129, at: "2026-12-30T12:10:26Z" }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
@@ -32,15 +32,17 @@ policy take precedence over this wiki.
 - follow explicit local memory policy; consumer settings must be adopted
   separately and are not applied by updating this submodule
 
-## Authoring rules (OKF v0.2 aligned)
+## Authoring rules
 
-Format reference: [Open Knowledge Format](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md).
+Format reference: [Open Knowledge Format 0.3](https://github.com/user-attachments/files/36988334/okf_0_3.md).
 
-- non-reserved `.md` wiki files are concept documents with YAML frontmatter including at least a non-empty `type`
-- locally maintained concept documents also record `generated.by`, `generated.at`, and `stale_after`
-- reserved filenames `index.md` and `log.md` follow OKF section structures when present
-- root `index.md` may include only `okf_version` frontmatter
-- prefer links to canonical concepts over duplicate prose
+- Give concept documents a YAML 1.2 frontmatter mapping with a non-empty `type`. Markdown without `type` is not a concept.
+- Record `generated.by` and `generated.at` for locally maintained concepts. Use `human:<id>` for a human author and `producer/version` for an agent when the version is known. The `agent:` scheme records an agent without inventing a version. Update `generated.at` only for meaningful content changes.
+- Keep any `verified` events separate from `generated`. Only events at or after the last meaningful change count toward the current trust tier; a human verification must identify a person with `human:<id>`.
+- Use `stale_after` when a review date is known. It signals when to check the content again, not that it has become false. Do not invent a date.
+- Keep `index.md` and `log.md` out of the concept set. Bundle-root indexes declare the quoted `okf_version` and may include optional bundle metadata; subdirectory indexes and logs have no frontmatter.
+- Within a bundle, links and path fields without a leading `/` resolve relative to the containing file; a leading `/` resolves from the bundle root. Links to files outside the bundle are for human or GitHub navigation, not in-bundle OKF links. OKF consumers must not follow them on the local filesystem.
+- Prefer links to canonical concepts over duplicate prose.
 
 ## Update policy
 

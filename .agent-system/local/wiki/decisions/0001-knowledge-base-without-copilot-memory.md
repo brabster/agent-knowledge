@@ -3,7 +3,7 @@ type: Decision
 title: Use the knowledge base instead of Copilot memory
 description: Disable Copilot memory for this repository and review durable session lessons through the knowledge base.
 tags: [decisions, memory, knowledge, governance]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T22:32:27Z }
+generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T22:32:27Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 

@@ -3,7 +3,7 @@ type: Playbook
 title: Architecture decision records
 description: Record consequential choices as discoverable wiki concepts with review through pull requests.
 tags: [decisions, adr, workflow]
-generated: { by: github-copilot/coding-agent, at: 2026-12-29T21:43:18Z }
+generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T21:43:18Z }
 stale_after: 2027-06-29T00:00:00Z
 ---
 
