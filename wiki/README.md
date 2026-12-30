@@ -52,12 +52,14 @@ vendored for offline lookup under the [Apache 2.0 license](./references/okf-0.3/
   the upstream text matches the pinned source unless changes are intentional
   and documented.
 
-This repository writes frontmatter as a JSON object between `---` fences,
-using the JSON subset of YAML 1.2. Use double-quoted keys and strings, and no
-comments or trailing commas. CI checks both wiki bundles for this local
-convention, duplicate keys, required concept metadata, and bundle versions.
-This is not a requirement for other OKF producers. Run the same check locally
-with `python3 -m unittest discover -s tests`.
+The `brabster/agent-knowledge` repository writes its two wiki bundles'
+frontmatter as JSON objects between `---` fences, using the JSON subset of
+YAML 1.2. Authors changing these bundles must use double-quoted keys and
+strings, with no comments or trailing commas. Its CI checks this convention,
+duplicate keys, required concept metadata, and bundle versions.
+This is not a requirement for other OKF producers or consumer-local bundles.
+Run this drift check with `python3 -m unittest discover -s tests` from the
+`agent-knowledge` checkout root (the submodule root in a consumer).
 
 ## Update policy
 
