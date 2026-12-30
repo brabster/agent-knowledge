@@ -4,12 +4,17 @@
   "title": "Session workflow",
   "description": "Default end-to-end workflow for issue handling, research, planning, implementation, and evidence-driven iteration.",
   "tags": ["steering", "workflow", "research"],
-  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T13:38:03Z"},
+  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T16:34:59Z"},
   "stale_after": "2027-06-29T00:00:00Z"
 }
 ---
 
 # Session workflow
+
+Minimize the human work needed to adopt and maintain the system. Handle
+routine, reversible steps within approved boundaries. Keep the user involved
+in decisions about their actual problem, meaningful trade-offs, permissions,
+and security. Do not turn routine procedure into a series of approvals.
 
 1. **Review the task**: classify whether it needs explanation, diagnosis, planning, or implementation.
 2. **Investigate locally first**: inspect repository context, relevant files, logs, tests, and CI evidence.
