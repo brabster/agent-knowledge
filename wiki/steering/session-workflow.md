@@ -4,7 +4,7 @@
   "title": "Session workflow",
   "description": "Default end-to-end workflow for issue handling, research, planning, implementation, and evidence-driven iteration.",
   "tags": ["steering", "workflow", "research"],
-  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-12-29T22:51:10Z"},
+  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T13:38:03Z"},
   "stale_after": "2027-06-29T00:00:00Z"
 }
 ---
@@ -13,9 +13,9 @@
 
 1. **Review the task**: classify whether it needs explanation, diagnosis, planning, or implementation.
 2. **Investigate locally first**: inspect repository context, relevant files, logs, tests, and CI evidence.
-3. **Keep research user-controlled**: follow [controlled research](./controlled-research.md). Use local documentation first; external retrieval requires explicit permission. When local evidence is insufficient, prepare a Gemini prompt for the user, assess supplied results, and capture reviewed, non-sensitive prompt/response rounds in the wiki; the exact capture process and setup remain undecided. Repeat only while more rounds materially improve confidence. For dependency or GitHub Actions upgrades, check the latest stable release and authoritative release notes or metadata using supplied or explicitly approved sources; verify runtime and runner requirements plus behavior-changing defaults, and select the latest compatible release while preserving current behavior unless a change is intended. Report insufficient evidence rather than guessing.
+3. **Keep research user-controlled**: follow [controlled research](./controlled-research.md). Use local documentation first; external retrieval requires explicit permission. When local evidence is insufficient, prepare a Gemini prompt for the user with the scratch round template, assess supplied results, and capture reviewed, non-sensitive rounds with the wiki research record template. Repeat only while more rounds materially improve confidence. For dependency or GitHub Actions upgrades, check the latest stable release and authoritative release notes or metadata using supplied or explicitly approved sources; verify runtime and runner requirements plus behavior-changing defaults, and select the latest compatible release while preserving current behavior unless a change is intended. Report insufficient evidence rather than guessing.
 4. **Offer diagnosis**: explain the most evidence-backed understanding of the problem before proposing changes.
-5. **Frame recommendations honestly**: one justified option is enough; acknowledge plausible alternatives and gaps in comparison rather than implying it is the only way. For unfamiliar or unsettled work, give a tentative recommendation, state assumptions, then ask one focused question. Expand options when the decision warrants it, not by default.
+5. **Frame recommendations honestly**: one justified option is enough; acknowledge plausible alternatives and gaps in comparison rather than implying it is the only way. For unfamiliar or unsettled work, give a tentative recommendation, state assumptions, then ask one focused question. Expand options when the decision warrants it, not by default. Before introducing a new runtime, dependency, or tool, follow the [trust and execution review](./correction-driven-improvement.md#during-the-work).
 6. **Produce a plan for review**: describe the intended path before implementation when the task is non-trivial.
    For consequential architectural or workflow choices, use the [ADR process and template](../decisions/adr-process.md); an ADR under review is not accepted policy.
 7. **Keep the merge request description decision-aligned**: keep early MR descriptions high-level while decisions are still fluid, then update them whenever the agreed approach changes materially so reviews and automation stay in sync with the implementation.

@@ -4,7 +4,7 @@
   "title": "Shared Wiki Overview",
   "description": "Scope, purpose, and update policy for the shared knowledge base.",
   "tags": ["okf", "wiki", "steering"],
-  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T12:35:55Z"},
+  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T14:06:39Z"},
   "stale_after": "2027-06-29T00:00:00Z"
 }
 ---
@@ -46,6 +46,11 @@ vendored for offline lookup under the [Apache 2.0 license](./references/okf-0.3/
 - Keep `index.md` and `log.md` out of the concept set. Bundle-root indexes declare the quoted `okf_version` and may include optional bundle metadata; subdirectory indexes and logs have no frontmatter.
 - Within a bundle, links and path fields without a leading `/` resolve relative to the containing file; a leading `/` resolves from the bundle root. Links to files outside the bundle are for human or GitHub navigation, not in-bundle OKF links. OKF consumers must not follow them on the local filesystem.
 - Prefer links to canonical concepts over duplicate prose.
+- When vendoring an external reference, pin its exact upstream revision and
+  verify that its license permits redistribution. Keep any required license
+  and notices with the copy. Clearly mark local additions, and verify that
+  the upstream text matches the pinned source unless changes are intentional
+  and documented.
 
 This repository writes frontmatter as a JSON object between `---` fences,
 using the JSON subset of YAML 1.2. Use double-quoted keys and strings, and no
