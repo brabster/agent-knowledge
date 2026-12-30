@@ -4,7 +4,7 @@
   "title": "Shared Wiki Overview",
   "description": "Scope, purpose, and update policy for the shared knowledge base.",
   "tags": ["okf", "wiki", "steering"],
-  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T12:25:22Z"},
+  "generated": {"by": "github-copilot-cli/1.0.129", "at": "2026-12-30T12:35:55Z"},
   "stale_after": "2027-06-29T00:00:00Z"
 }
 ---
@@ -36,7 +36,8 @@ policy take precedence over this wiki.
 
 ## Authoring rules
 
-Format reference: [Open Knowledge Format 0.3](https://github.com/user-attachments/files/36988334/okf_0_3.md).
+Format reference: [Open Knowledge Format 0.3](./references/okf-0.3/spec.md),
+vendored for offline lookup under the [Apache 2.0 license](./references/okf-0.3/LICENSE.txt).
 
 - Give concept documents a YAML 1.2 frontmatter mapping with a non-empty `type`. Markdown without `type` is not a concept.
 - Record `generated.by` and `generated.at` for locally maintained concepts. Use `human:<id>` for a human author and `producer/version` for an agent when the version is known. The `agent:` scheme records an agent without inventing a version. Update `generated.at` only for meaningful content changes.
