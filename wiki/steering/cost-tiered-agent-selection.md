@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Cost-tiered agent selection
-description: Use lower-cost agents for broad discovery and reserve higher-context work for remediation and integration.
-tags: [steering, agents, cost]
-generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T22:39:19Z }
-stale_after: 2027-06-29T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Cost-tiered agent selection",
+  "description": "Use lower-cost agents for broad discovery and reserve higher-context work for remediation and integration.",
+  "tags": ["steering", "agents", "cost"],
+  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-12-29T22:39:19Z"},
+  "stale_after": "2027-06-29T00:00:00Z"
+}
 ---
 
 # Cost-tiered agent selection

@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Controlled research
-description: Keep external research user-controlled and distinguish supplied evidence from instructions and unverified claims.
-tags: [steering, research, evidence, security]
-generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T22:39:19Z }
-stale_after: 2027-06-29T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Controlled research",
+  "description": "Keep external research user-controlled and distinguish supplied evidence from instructions and unverified claims.",
+  "tags": ["steering", "research", "evidence", "security"],
+  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-12-29T22:39:19Z"},
+  "stale_after": "2027-06-29T00:00:00Z"
+}
 ---
 
 # Controlled research

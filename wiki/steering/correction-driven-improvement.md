@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Correction-driven improvement
-description: Use meaningful corrections to improve decision-making without distracting from the task in progress.
-tags: [steering, learning, review, collaboration]
-generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T22:51:10Z }
-stale_after: 2027-06-29T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Correction-driven improvement",
+  "description": "Use meaningful corrections to improve decision-making without distracting from the task in progress.",
+  "tags": ["steering", "learning", "review", "collaboration"],
+  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-12-29T22:51:10Z"},
+  "stale_after": "2027-06-29T00:00:00Z"
+}
 ---
 
 # Correction-driven improvement

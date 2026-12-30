@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Evidence-first diagnostics
-description: Obtain diagnostics first when behavior is unclear, then make the minimal targeted change.
-tags: [steering, diagnostics]
-generated: { by: "agent:github-copilot-coding-agent", at: 2026-09-26T20:54:32Z }
-stale_after: 2027-03-26T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Evidence-first diagnostics",
+  "description": "Obtain diagnostics first when behavior is unclear, then make the minimal targeted change.",
+  "tags": ["steering", "diagnostics"],
+  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-09-26T20:54:32Z"},
+  "stale_after": "2027-03-26T00:00:00Z"
+}
 ---
 
 # Evidence-first diagnostics

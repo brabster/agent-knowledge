@@ -1,10 +1,12 @@
 ---
-type: Playbook
-title: Memory governance
-description: Consider KB-only persistence for review-controlled agent workflows, with explicit consumer adoption.
-tags: [steering, memory, knowledge, governance]
-generated: { by: "agent:github-copilot-coding-agent", at: 2026-12-29T22:37:07Z }
-stale_after: 2027-06-29T00:00:00Z
+{
+  "type": "Playbook",
+  "title": "Memory governance",
+  "description": "Consider KB-only persistence for review-controlled agent workflows, with explicit consumer adoption.",
+  "tags": ["steering", "memory", "knowledge", "governance"],
+  "generated": {"by": "agent:github-copilot-coding-agent", "at": "2026-12-29T22:37:07Z"},
+  "stale_after": "2027-06-29T00:00:00Z"
+}
 ---
 
 # Memory governance
