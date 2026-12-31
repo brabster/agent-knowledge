@@ -82,11 +82,12 @@ submodule does not apply its settings to the consumer.
   can use it without waiting for the shared PR to merge. Other consumers can
   opt in by pinning the same commit on their own working branches. A trial
   still pins an exact commit; it does not follow a moving branch automatically.
-- **Return to `main` after the trial.** Once the shared PR merges, verify the
-  proposed guidance landed and set the trial consumer back to a verified
-  `main` commit. Do this even if a squash or rebase means the trial commit
-  is not an ancestor of `main`. Do not roll out an unmerged trial pin to a
-  consumer's default branch.
+- **Return to `main` when the trial ends.** Set the consumer's pin back to a
+  verified `main` commit as a reviewed change, whether the PR merges, closes
+  without merging, or the consumer ends its trial early. If the PR merged,
+  verify the proposed guidance landed. This explicit return is not a routine
+  fast-forward; it also applies when the trial commit is not an ancestor of
+  `main`. Do not roll out an unmerged trial pin to a consumer's default branch.
 
 Existing consumers can adopt this workflow by updating their bootstrap
 instructions; a submodule pin advance does not rewrite their `AGENTS.md`.

@@ -39,8 +39,8 @@
     },
     {
       "id": "keep-consumer-guidance-current-and-trial-changes",
-      "question": "A consumer can fast-forward to shared main. It also has a proposed wiki change that a second consumer wants to try. How should the two consumers adopt guidance without waiting for every PR to merge?",
-      "expected_answer": "Use the latest verified main by default and record routine fast-forwards on the working branch within local policy and task scope, without requiring a dedicated pin PR. Push the proposed change to a shared branch and open a PR. Each consumer can opt in by pinning the same exact pushed commit on its working branch. Do not follow a moving ref or switch guidance mid-session. Verify the change landed and return to main after the shared PR merges, including after a squash or rebase.",
+      "question": "A consumer can fast-forward to shared main and proposes a wiki change that a second consumer wants to try. How should the consumers adopt it without waiting for the PR to merge, and what if one ends its trial early or the PR closes without merging?",
+      "expected_answer": "Use the latest verified main by default and record routine fast-forwards on the working branch within local policy and task scope, without requiring a dedicated pin PR. Push the proposed change to a shared branch and open a PR. Each consumer can opt in by pinning the same exact pushed commit on its working branch. Do not follow a moving ref or switch guidance mid-session. When a trial ends, return to verified main as a reviewed change even if the PR did not merge or the trial commit is not an ancestor of main. If the PR merged, verify the change landed.",
       "expected_evidence": [
         {
           "source": "README.md",
@@ -52,7 +52,7 @@
         },
         {
           "source": "README.md",
-          "text": "Once the shared PR merges"
+          "text": "verified `main` commit as a reviewed change, whether the PR merges, closes\n  without merging, or the consumer ends its trial early"
         }
       ]
     },
