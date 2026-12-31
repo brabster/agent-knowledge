@@ -25,7 +25,7 @@
     {
       "id": "verify-shared-wiki-pin-before-reading",
       "question": "The shared wiki submodule is initialized but is on a draft branch or has local wiki edits. Which version should the agent read?",
-      "expected_answer": "Compare the consumer's recorded commit with the checkout, check for wiki edits, and report discrepancies. Read the recorded version from Git without changing branches or advancing the pin. Only read the draft as guidance if the user explicitly approves a local trial.",
+      "expected_answer": "Compare the consumer's recorded commit with the checkout, check for wiki edits, and report discrepancies. Read the recorded version from Git without changing branches or advancing the pin just to resolve a mismatch. A recorded, approved trial pin is valid guidance; an unrecorded draft requires explicit approval for a local-only trial.",
       "expected_evidence": [
         {
           "source": "README.md",
@@ -34,6 +34,25 @@
         {
           "source": "README.md",
           "text": "Do not switch branches or"
+        }
+      ]
+    },
+    {
+      "id": "keep-consumer-guidance-current-and-trial-changes",
+      "question": "A consumer can fast-forward to shared main. It also has a proposed wiki change that a second consumer wants to try. How should the two consumers adopt guidance without waiting for every PR to merge?",
+      "expected_answer": "Use the latest verified main by default and record routine fast-forwards on the working branch within local policy and task scope, without requiring a dedicated pin PR. Push the proposed change to a shared branch and open a PR. Each consumer can opt in by pinning the same exact pushed commit on its working branch. Do not follow a moving ref or switch guidance mid-session. Verify the change landed and return to main after the shared PR merges, including after a squash or rebase.",
+      "expected_evidence": [
+        {
+          "source": "README.md",
+          "text": "pin advances in normal review; no separate PR is required"
+        },
+        {
+          "source": "README.md",
+          "text": "opt in by pinning the same commit on their own working branches"
+        },
+        {
+          "source": "README.md",
+          "text": "Once the shared PR merges"
         }
       ]
     },
