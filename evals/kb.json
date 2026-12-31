@@ -1,6 +1,21 @@
 {
   "cases": [
     {
+      "id": "codespaces-cross-repository-grant-after-rebuild",
+      "question": "An existing Codespace can read a second repository, but Git push returns HTTP 403 even after rebuilding. The repo's devcontainer now requests write access. What should the agent check and try first?",
+      "expected_answer": "Check when the Codespace was created and whether its source branch already contained the permission change. Repository metadata is not proof that the current token can push. Do not widen the grant based on the 403 alone. Create a fresh Codespace from the branch containing the least-privilege configuration, authorize the request, and verify the needed operation. An approved dry-run push does not create a branch or check pull-request API permissions.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "rebuilding an existing Codespace does not apply changed grants."
+        },
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "dry run does not publish a ref or verify pull-request API permissions"
+        }
+      ]
+    },
+    {
       "id": "verify-before-restoring-legacy-tooling",
       "question": "A configuration change dropped an old Dockerfile and startup command. Should the agent restore both?",
       "expected_answer": "Not without verifying the need. Use history and local documentation to identify each step's purpose, test whether the current setup already handles tasks that still matter, and restore only what closes a verified gap.",
