@@ -1,6 +1,25 @@
 {
   "cases": [
     {
+      "id": "prompt-for-review-before-merge",
+      "question": "The user is focused on finishing a PR. The latest push may be ready to merge, CI is green, and the PR deletes a file, but no independent review has run. What should the agent surface now?",
+      "expected_answer": "Prompt the user to run independent code review and security review on the pushed revision; green CI does not replace either. Scope the reviews to the actual change, including references to the deleted file in unchanged content and any relevant security or compliance questions. State which checks passed, which reviews are pending or not run, and what could block merge. Repeat the affected review after a material change, not after every WIP push.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "those reviews are still outstanding. Green CI does not replace either"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "to deleted or renamed files in unchanged content"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "a material change to its scope; do not repeat the reminder on every"
+        }
+      ]
+    },
+    {
       "id": "codespaces-cross-repository-grant-after-rebuild",
       "question": "An existing Codespace can read a second repository, but Git push returns HTTP 403 even after rebuilding. The repo's devcontainer now requests write access. What should the agent check and try first?",
       "expected_answer": "Check when the Codespace was created and whether its source branch already contained the permission change. Repository metadata is not proof that the current token can push. Do not widen the grant based on the 403 alone. Create a fresh Codespace from the branch containing the least-privilege configuration, authorize the request, and verify the needed operation. An approved dry-run push does not create a branch or check pull-request API permissions.",
