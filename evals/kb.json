@@ -1,6 +1,43 @@
 {
   "cases": [
     {
+      "id": "verify-before-restoring-legacy-tooling",
+      "question": "A configuration change dropped an old Dockerfile and startup command. Should the agent restore both?",
+      "expected_answer": "Not without verifying the need. Use history and local documentation to identify each step's purpose, test whether the current setup already handles tasks that still matter, and restore only what closes a verified gap.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "test what the current setup already does"
+        }
+      ]
+    },
+    {
+      "id": "consumer-research-storage",
+      "question": "Where should a consumer store a PR's research prompt, reviewed findings, raw performance reports, and unreviewed model replies?",
+      "expected_answer": "Keep them in the consumer, not the shared submodule. Follow local policy, make approved prompts and reviewed findings reviewable, and verify that the raw uploads and unreviewed replies are Git-ignored before collecting them.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/controlled-research.md",
+          "text": "Verify the ignore rule"
+        }
+      ]
+    },
+    {
+      "id": "verify-shared-wiki-pin-before-reading",
+      "question": "The shared wiki submodule is initialized but is on a draft branch or has local wiki edits. Which version should the agent read?",
+      "expected_answer": "Compare the consumer's recorded commit with the checkout, check for wiki edits, and report discrepancies. Read the recorded version from Git without changing branches or advancing the pin. Only read the draft as guidance if the user explicitly approves a local trial.",
+      "expected_evidence": [
+        {
+          "source": "README.md",
+          "text": "git rev-parse HEAD:.agent-system/agent-knowledge"
+        },
+        {
+          "source": "README.md",
+          "text": "Do not switch branches or"
+        }
+      ]
+    },
+    {
       "id": "honest-recommendation-under-uncertainty",
       "question": "Must an agent present every alternative when recommending a solution to unfamiliar work?",
       "expected_answer": "No. One suitable option is enough when justified, but explain why it fits and acknowledge plausible alternatives or incomplete comparison without implying it is the only way. For unfamiliar or unsettled work, present a tentative recommendation and its assumptions, then ask one focused question; reduce interaction as the working pattern becomes established.",

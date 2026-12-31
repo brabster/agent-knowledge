@@ -34,6 +34,7 @@ From a session in the consumer repository, ask:
 
    ```markdown
    - If `.agent-system/agent-knowledge` is not initialized, run `git submodule update --init -- .agent-system/agent-knowledge`; stop and report if that fails.
+   - Before reading the shared wiki, compare the commit recorded in the consumer's `HEAD` with the submodule checkout, and check for local wiki edits. Report any difference and read the recorded version from Git without changing the checkout. Use draft guidance only when the user explicitly approves a local trial.
    - At session start, read `index.md`, `README.md`, `steering/agent-bootstrap-rules.md`, and `steering/session-workflow.md` under `.agent-system/agent-knowledge/wiki/`.
    - Then read `.agent-system/local/wiki/index.md` if it exists. Local knowledge and policy take precedence over shared guidance.
    - Once per work session, check whether the shared wiki pin can advance. Check GitHub only if authorized; otherwise use any cached upstream `main` ref and say that freshness is unverified. If a newer descendant is known, suggest a pin-update PR and summarize relevant changes if available. Keep working from the existing pin unless the user approves an update.
@@ -41,6 +42,22 @@ From a session in the consumer repository, ask:
 
 4. Verify the recorded submodule commit and startup paths. Leave the setup
    ready for review and summarize what changed. Do not push without approval.
+
+For the bootstrap check, run these from the consumer root after initialization:
+
+```sh
+git rev-parse HEAD:.agent-system/agent-knowledge
+git -C .agent-system/agent-knowledge rev-parse HEAD
+git -C .agent-system/agent-knowledge status --short --untracked-files=all -- wiki
+```
+
+If the commits differ or the wiki has local edits, report that before loading
+the shared guidance. Read its bootstrap and follow-up pages with
+`git -C .agent-system/agent-knowledge show <recorded-commit>:wiki/<path>`,
+using the first command's commit. If the recorded version is unavailable,
+report that instead of substituting the checkout. Do not switch branches or
+update the pin just to read it. An explicitly approved local trial can use
+the draft checkout without recording it as the consumer's pin.
 
 Consumers should consider [memory governance](wiki/steering/memory-governance.md)
 and record their own choice. To adopt KB-only persistence, add `"memory": false`
