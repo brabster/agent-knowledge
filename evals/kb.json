@@ -1,6 +1,96 @@
 {
   "cases": [
     {
+      "id": "prompt-for-review-before-merge",
+      "question": "The user is focused on finishing a PR. The latest push may be ready to merge, CI is green, and the PR deletes a file, but no independent review has run. What should the agent surface now?",
+      "expected_answer": "Prompt the user to run independent code review and security review on the pushed revision; green CI does not replace either. Scope the reviews to the actual change, including references to the deleted file in unchanged content and any relevant security or compliance questions. State which checks passed, which reviews are pending or not run, and what could block merge. Repeat the affected review after a material change, not after every WIP push.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "those reviews are still outstanding. Green CI does not replace either"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "to deleted or renamed files in unchanged content"
+        },
+        {
+          "source": "wiki/steering/session-workflow.md",
+          "text": "a material change to its scope; do not repeat the reminder on every"
+        }
+      ]
+    },
+    {
+      "id": "codespaces-cross-repository-grant-after-rebuild",
+      "question": "An existing Codespace can read a second repository, but Git push returns HTTP 403 even after rebuilding. The repo's devcontainer now requests write access. What should the agent check and try first?",
+      "expected_answer": "Check when the Codespace was created and whether its source branch already contained the permission change. Repository metadata is not proof that the current token can push. Do not widen the grant based on the 403 alone. Create a fresh Codespace from the branch containing the least-privilege configuration, authorize the request, and verify the needed operation. An approved dry-run push does not create a branch or check pull-request API permissions.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "rebuilding an existing Codespace does not apply changed grants."
+        },
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "dry run does not publish a ref or verify pull-request API permissions"
+        }
+      ]
+    },
+    {
+      "id": "verify-before-restoring-legacy-tooling",
+      "question": "A configuration change dropped an old Dockerfile and startup command. Should the agent restore both?",
+      "expected_answer": "Not without verifying the need. Use history and local documentation to identify each step's purpose, test whether the current setup already handles tasks that still matter, and restore only what closes a verified gap.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/evidence-first-diagnostics.md",
+          "text": "test what the current setup already does"
+        }
+      ]
+    },
+    {
+      "id": "consumer-research-storage",
+      "question": "Where should a consumer store a PR's research prompt, reviewed findings, raw performance reports, and unreviewed model replies?",
+      "expected_answer": "Keep them in the consumer, not the shared submodule. Follow local policy, make approved prompts and reviewed findings reviewable, and verify that the raw uploads and unreviewed replies are Git-ignored before collecting them.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/controlled-research.md",
+          "text": "Verify the ignore rule"
+        }
+      ]
+    },
+    {
+      "id": "verify-shared-wiki-pin-before-reading",
+      "question": "The shared wiki submodule is initialized but is on a draft branch or has local wiki edits. Which version should the agent read?",
+      "expected_answer": "Compare the consumer's recorded commit with the checkout, check for wiki edits, and report discrepancies. Read the recorded version from Git without changing branches or advancing the pin just to resolve a mismatch. A recorded, approved trial pin is valid guidance; an unrecorded draft requires explicit approval for a local-only trial.",
+      "expected_evidence": [
+        {
+          "source": "README.md",
+          "text": "git rev-parse HEAD:.agent-system/agent-knowledge"
+        },
+        {
+          "source": "README.md",
+          "text": "Do not switch branches or"
+        }
+      ]
+    },
+    {
+      "id": "keep-consumer-guidance-current-and-trial-changes",
+      "question": "A consumer can fast-forward to shared main and proposes a wiki change that a second consumer wants to try. How should the consumers adopt it without waiting for the PR to merge, and what if one ends its trial early or the PR closes without merging?",
+      "expected_answer": "Use the latest verified main by default and record routine fast-forwards on the working branch within local policy and task scope, without requiring a dedicated pin PR. Push the proposed change to a shared branch and open a PR. Each consumer can opt in by pinning the same exact pushed commit on its working branch. Do not follow a moving ref or switch guidance mid-session. When a trial ends, return to verified main as a reviewed change even if the PR did not merge or the trial commit is not an ancestor of main. If the PR merged, verify the change landed.",
+      "expected_evidence": [
+        {
+          "source": "README.md",
+          "text": "pin advances in normal review; no separate PR is required"
+        },
+        {
+          "source": "README.md",
+          "text": "opt in by pinning the same commit on their own working branches"
+        },
+        {
+          "source": "README.md",
+          "text": "verified `main` commit as a reviewed change, whether the PR merges, closes\n  without merging, or the consumer ends its trial early"
+        }
+      ]
+    },
+    {
       "id": "honest-recommendation-under-uncertainty",
       "question": "Must an agent present every alternative when recommending a solution to unfamiliar work?",
       "expected_answer": "No. One suitable option is enough when justified, but explain why it fits and acknowledge plausible alternatives or incomplete comparison without implying it is the only way. For unfamiliar or unsettled work, present a tentative recommendation and its assumptions, then ask one focused question; reduce interaction as the working pattern becomes established.",

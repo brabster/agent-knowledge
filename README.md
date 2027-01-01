@@ -34,13 +34,38 @@ From a session in the consumer repository, ask:
 
    ```markdown
    - If `.agent-system/agent-knowledge` is not initialized, run `git submodule update --init -- .agent-system/agent-knowledge`; stop and report if that fails.
+   - Before reading the shared wiki, compare the commit recorded in the consumer's `HEAD` with the submodule checkout, and check for local wiki edits. If they differ, report it and read the recorded version from Git without changing the checkout. Do not treat an unrecorded checkout as an approved trial.
+   - At the start of new work, prefer an up-to-date `main` pin unless this consumer branch is running an approved trial. Check GitHub only if authorized; otherwise use the cached upstream `main` and report that freshness is unverified. When local policy and task scope permit, record a verified `main` fast-forward on the consumer branch before using it. Include it in normal review rather than requiring a separate pin-update PR. If an update is blocked, report it and use the recorded pin.
    - At session start, read `index.md`, `README.md`, `steering/agent-bootstrap-rules.md`, and `steering/session-workflow.md` under `.agent-system/agent-knowledge/wiki/`.
    - Then read `.agent-system/local/wiki/index.md` if it exists. Local knowledge and policy take precedence over shared guidance.
-   - Once per work session, check whether the shared wiki pin can advance. Check GitHub only if authorized; otherwise use any cached upstream `main` ref and say that freshness is unverified. If a newer descendant is known, suggest a pin-update PR and summarize relevant changes if available. Keep working from the existing pin unless the user approves an update.
    ```
 
 4. Verify the recorded submodule commit and startup paths. Leave the setup
    ready for review and summarize what changed. Do not push without approval.
+
+During initial setup, `git submodule add` only stages the submodule entry.
+Verify the approved staged gitlink with
+`git ls-files --stage -- .agent-system/agent-knowledge` and compare its commit
+with `git -C .agent-system/agent-knowledge rev-parse HEAD`. This staged-pin
+exception applies only to initial setup, not subsequent sessions.
+
+For subsequent bootstrap checks, run these from the consumer root after
+initialization, once the submodule entry exists in the consumer's `HEAD`:
+
+```sh
+git rev-parse HEAD:.agent-system/agent-knowledge
+git -C .agent-system/agent-knowledge rev-parse HEAD
+git -C .agent-system/agent-knowledge status --short --untracked-files=all -- wiki
+```
+
+If the commits differ or the wiki has local edits, report that before loading
+the shared guidance. Read its bootstrap and follow-up pages with
+`git -C .agent-system/agent-knowledge show <recorded-commit>:wiki/<path>`,
+using the first command's commit. If the recorded version is unavailable,
+report that instead of substituting the checkout. Do not switch branches or
+update the pin just to resolve a checkout mismatch. An explicitly approved
+local-only trial can use the draft checkout without recording it, but will not
+be picked up by subsequent sessions by default.
 
 Consumers should consider [memory governance](wiki/steering/memory-governance.md)
 and record their own choice. To adopt KB-only persistence, add `"memory": false`
@@ -50,12 +75,29 @@ submodule does not apply its settings to the consumer.
 
 ## Change and adopt
 
-Propose improvements here by pull request, without secrets or private
-repository details. Consumers adopt them by reviewing a pull request that
-advances their pinned submodule commit. Compare the consumer's recorded
-submodule commit with upstream `main`; checking for updates does not move the
-pin. If the histories diverge, report that rather than recommending a routine
-roll-forward. Nothing updates automatically.
+- **Default to `main`.** At the start of new work, compare the consumer's
+  recorded submodule commit with upstream `main`. Use the latest verified
+  `main` commit when the pin can fast-forward and local policy and task scope
+  allow it. Record the exact commit on the consumer's working branch before
+  loading its guidance, and keep it stable for that session. Include routine
+  pin advances in normal review; no separate PR is required. Checking for
+  updates does not move the pin. If the histories diverge unexpectedly or
+  the checkout has local edits, report that rather than replacing it.
+- **Trial proposed changes on a branch.** Push proposed shared changes to a
+  branch here and open a PR, without secrets or private repository details.
+  Pin the pushed commit on the consumer's working branch so the next session
+  can use it without waiting for the shared PR to merge. Other consumers can
+  opt in by pinning the same commit on their own working branches. A trial
+  still pins an exact commit; it does not follow a moving branch automatically.
+- **Return to `main` when the trial ends.** Set the consumer's pin back to a
+  verified `main` commit as a reviewed change, whether the PR merges, closes
+  without merging, or the consumer ends its trial early. If the PR merged,
+  verify the proposed guidance landed. This explicit return is not a routine
+  fast-forward; it also applies when the trial commit is not an ancestor of
+  `main`. Do not roll out an unmerged trial pin to a consumer's default branch.
+
+Existing consumers can adopt this workflow by updating their bootstrap
+instructions; a submodule pin advance does not rewrite their `AGENTS.md`.
 
 The shared wiki declares OKF 0.3. Before advancing the pin, consumers that use
 an OKF parser should check that it accepts 0.3 and resolves links within the
