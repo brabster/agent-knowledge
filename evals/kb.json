@@ -7,22 +7,22 @@
       "expected_evidence": [
         {
           "source": "wiki/index.md",
-          "text": "[HTML-native decks](./steering/simplicity-default.md#html-native-decks)"
+          "text": "[HTML-native decks](./steering/html-native-decks.md)"
         },
         {
-          "source": "wiki/steering/simplicity-default.md",
+          "source": "wiki/steering/html-native-decks.md",
           "text": "This is a starting\npoint, not a requirement to remove frameworks or a promise of feature parity."
         },
         {
-          "source": "wiki/steering/simplicity-default.md",
+          "source": "wiki/steering/html-native-decks.md",
           "text": "Check licensing before reusing\nsource code or assets; preserve required attribution."
         },
         {
-          "source": "wiki/steering/simplicity-default.md",
+          "source": "wiki/steering/html-native-decks.md",
           "text": "Disable JavaScript: all content and captions must remain readable."
         },
         {
-          "source": "wiki/steering/simplicity-default.md",
+          "source": "wiki/steering/html-native-decks.md",
           "text": "evidence-integrity tests does not validate a deck or evaluate agent behavior."
         }
       ]
@@ -33,15 +33,15 @@
       "expected_answer": "No. The reference reveals every fragment on the current slide in document order and hides them in reverse order. Content fragments placed before the caption container appear before its captions; arrange markup explicitly for the desired sequence. Only the most recently revealed caption is displayed during presentation, while all captions remain readable without JavaScript and in print. Adapt notes into accurate self-guided narration, label later factual updates, and distinguish manually advanced narration from timed audio/video captions.",
       "expected_evidence": [
         {
-          "source": "wiki/steering/simplicity-default.md",
+          "source": "wiki/steering/html-native-decks.md",
           "text": "fragments on a slide in document order and hides them in reverse order."
         },
         {
-          "source": "wiki/steering/simplicity-default.md",
+          "source": "wiki/steering/html-native-decks.md",
           "text": "only the most recently revealed caption is visible during presentation."
         },
         {
-          "source": "wiki/steering/simplicity-default.md",
+          "source": "wiki/steering/html-native-decks.md",
           "text": "These are manually advanced\n   narration, not timed audio/video captions."
         }
       ]
