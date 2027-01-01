@@ -43,7 +43,14 @@ From a session in the consumer repository, ask:
 4. Verify the recorded submodule commit and startup paths. Leave the setup
    ready for review and summarize what changed. Do not push without approval.
 
-For the bootstrap check, run these from the consumer root after initialization:
+During initial setup, `git submodule add` only stages the submodule entry.
+Verify the approved staged gitlink with
+`git ls-files --stage -- .agent-system/agent-knowledge` and compare its commit
+with `git -C .agent-system/agent-knowledge rev-parse HEAD`. This staged-pin
+exception applies only to initial setup, not subsequent sessions.
+
+For subsequent bootstrap checks, run these from the consumer root after
+initialization, once the submodule entry exists in the consumer's `HEAD`:
 
 ```sh
 git rev-parse HEAD:.agent-system/agent-knowledge
