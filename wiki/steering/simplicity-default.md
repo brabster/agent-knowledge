@@ -74,6 +74,8 @@ source code or assets; preserve required attribution.
    and Space, with Home/End for the first/last slide. An intersection observer
    tracks the visible slide, count and URL hash; stable IDs enable direct links.
    Do not let deck shortcuts hijack focused links, controls or editable content.
+   The reference guards links, details/summary and Space on buttons, not all
+   controls or editable elements; extend that guard when adapting the handler.
 
 ### Verify in the consumer
 
