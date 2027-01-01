@@ -1,6 +1,52 @@
 {
   "cases": [
     {
+      "id": "bootstrap-html-native-deck",
+      "question": "A consumer wants to migrate a Reveal.js deck using the talk-ml-intro approach. What should the agent preserve, build and verify?",
+      "expected_answer": "Consult the HTML-native decks guidance and pinned reference. Inventory content and interactions before deciding whether native primitives suffice; do not assume framework feature parity. Preserve slide order, assets, links, attribution and accessibility semantics. Use a portable index.html with local runtime assets, semantic slides and stable IDs, progressive enhancement, a scrollable 16:9 layout, labelled navigation and slide hashes. Remove only obsolete tooling after verifying the replacement. Check licensing before copying. Verify in the consumer's supported browsers, including offline, keyboard and focused-control interactions, viewports and overflow, reduced motion, no-JavaScript readability and print. Knowledge evidence-integrity checks do not validate the deck.",
+      "expected_evidence": [
+        {
+          "source": "wiki/index.md",
+          "text": "[HTML-native decks](./steering/html-native-decks.md)"
+        },
+        {
+          "source": "wiki/steering/html-native-decks.md",
+          "text": "This is a starting\npoint, not a requirement to remove frameworks or a promise of feature parity."
+        },
+        {
+          "source": "wiki/steering/html-native-decks.md",
+          "text": "Check licensing before reusing\nsource code or assets; preserve required attribution."
+        },
+        {
+          "source": "wiki/steering/html-native-decks.md",
+          "text": "Disable JavaScript: all content and captions must remain readable."
+        },
+        {
+          "source": "wiki/steering/html-native-decks.md",
+          "text": "evidence-integrity tests does not validate a deck or evaluate agent behavior."
+        }
+      ]
+    },
+    {
+      "id": "html-deck-caption-reveal-order",
+      "question": "In the native deck reference, will content fragments and narration captions automatically alternate, and are these timed media captions?",
+      "expected_answer": "No. The reference reveals every fragment on the current slide in document order and hides them in reverse order. Content fragments placed before the caption container appear before its captions; arrange markup explicitly for the desired sequence. Only the most recently revealed caption is displayed during presentation, while all captions remain readable without JavaScript and in print. Adapt notes into accurate self-guided narration, label later factual updates, and distinguish manually advanced narration from timed audio/video captions.",
+      "expected_evidence": [
+        {
+          "source": "wiki/steering/html-native-decks.md",
+          "text": "fragments on a slide in document order and hides them in reverse order."
+        },
+        {
+          "source": "wiki/steering/html-native-decks.md",
+          "text": "only the most recently revealed caption is visible during presentation."
+        },
+        {
+          "source": "wiki/steering/html-native-decks.md",
+          "text": "These are manually advanced\n   narration, not timed audio/video captions."
+        }
+      ]
+    },
+    {
       "id": "prompt-for-review-before-merge",
       "question": "The user is focused on finishing a PR. The latest push may be ready to merge, CI is green, and the PR deletes a file, but no independent review has run. What should the agent surface now?",
       "expected_answer": "Prompt the user to run independent code review and security review on the pushed revision; green CI does not replace either. Scope the reviews to the actual change, including references to the deleted file in unchanged content and any relevant security or compliance questions. State which checks passed, which reviews are pending or not run, and what could block merge. Repeat the affected review after a material change, not after every WIP push.",

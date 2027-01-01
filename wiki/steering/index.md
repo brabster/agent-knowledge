@@ -5,6 +5,7 @@
 * [Correction-driven improvement](./correction-driven-improvement.md) - Learn from underlying decision processes without interrupting the task.
 * [Memory governance](./memory-governance.md) - KB-only persistence rationale and explicit consumer adoption.
 * [Simplicity by default](./simplicity-default.md) - Prefer the simplest viable path.
+* [HTML-native decks](./html-native-decks.md) - Evidence-backed migration, captions, navigation and verification.
 * [Helper script quality bar](./helper-script-quality-bar.md) - Stdlib-first, tested, independently reviewed helper scripts.
 * [Evidence-first diagnostics](./evidence-first-diagnostics.md) - Gather diagnostics before remediation.
 * [Controlled research](./controlled-research.md) - User-controlled external evidence and reviewable research rounds.
